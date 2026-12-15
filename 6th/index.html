@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6th Monthsary</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F4;
+    --ink: #2E2229;
+    --muted: #7C6B74;
+    --coral: #FF6B78;
+    --coral-deep: #F05262;
+    --card-white: #FFFFFF;
+    --soft-pink: #FFE9EC;
+    --shadow: 0 18px 40px rgba(46, 34, 41, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Quicksand', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: space-between;
+    padding: 20px 16px 26px;
+  }
+
+  /* Top Bar */
+  .topbar {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .back-link {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(46, 34, 41, 0.1);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .back-link:hover {
+    transform: translateY(-1px);
+    background: #fff;
+  }
+
+  .badge-pill {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--coral-deep);
+    background: var(--soft-pink);
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+
+  /* Header */
+  .hero-head {
+    text-align: center;
+    margin: 18px auto 10px;
+    max-width: 680px;
+  }
+
+  .hero-head h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-weight: 600;
+    margin: 0 0 6px;
+    line-height: 1.2;
+  }
+
+  .hero-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Carousel Stage */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    margin: 10px auto;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    user-select: none;
+  }
+
+  .carousel-viewport {
+    position: relative;
+    width: 100%;
+    height: 490px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .carousel-viewport:active {
+    cursor: grabbing;
+  }
+
+  /* Individual Slide Card */
+  .slide-card {
+    position: absolute;
+    width: min(350px, 84vw);
+    height: 465px;
+    background: linear-gradient(180deg, var(--coral) 0%, var(--coral-deep) 100%);
+    border-radius: 26px;
+    padding: 16px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.45s ease,
+      filter 0.45s ease;
+    will-change: transform, opacity;
+  }
+
+  .slide-card[data-pos="center"] {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    z-index: 5;
+    filter: none;
+  }
+
+  .slide-card[data-pos="left"] {
+    transform: translateX(-106%) scale(0.84);
+    opacity: 0.78;
+    z-index: 3;
+    cursor: pointer;
+  }
+
+  .slide-card[data-pos="right"] {
+    transform: translateX(106%) scale(0.84);
+    opacity: 0.78;
+    z-index: 3;
+    cursor: pointer;
+  }
+
+  .slide-card[data-pos="far-left"] {
+    transform: translateX(-195%) scale(0.72);
+    opacity: 0.25;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .slide-card[data-pos="far-right"] {
+    transform: translateX(195%) scale(0.72);
+    opacity: 0.25;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .slide-card[data-pos="hidden"] {
+    transform: translateX(0) scale(0.65);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* White Inner Sheet */
+  .card-inner {
+    position: relative;
+    background: var(--card-white);
+    border-radius: 18px;
+    flex: 1;
+    padding: 20px 18px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .card-kicker {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .user-text {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    outline: none;
+    border-radius: 8px;
+    padding: 2px 4px;
+    margin-left: -4px;
+    transition: background 0.2s ease;
+  }
+
+  .user-text:focus {
+    background: #FFF3F5;
+    color: var(--ink);
+  }
+
+  .photo-slot {
+    flex: 1;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFF1F3 0%, #F8E8EB 100%);
+    border: 1.5px dashed rgba(240, 82, 98, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    color: var(--coral-deep);
+    gap: 6px;
+  }
+
+  .photo-slot .slot-icon {
+    font-size: 28px;
+  }
+
+  .photo-slot .slot-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Last Slide: Message & TBA */
+  .message-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .message-paper {
+    flex: 1;
+    background: #FFF9FA;
+    border: 1px solid rgba(240, 82, 98, 0.2);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tba-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    background: var(--soft-pink);
+    color: var(--coral-deep);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+
+  /* Heart Badge overlapping bottom of white card */
+  .heart-badge {
+    position: absolute;
+    left: 50%;
+    bottom: 66px;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #FF8A95, #D92B3E);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    z-index: 6;
+  }
+
+  /* Card Footer */
+  .card-footer {
+    padding: 16px 4px 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    color: #FFFFFF;
+  }
+
+  .card-footer .tpl-tag {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.88;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .card-footer .tpl-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .card-footer .tpl-meta {
+    font-size: 13px;
+    opacity: 0.9;
+    letter-spacing: 2px;
+  }
+
+  /* Navigation Controls */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .nav-btn {
+    border: none;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(46, 34, 41, 0.08);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+  }
+
+  .nav-btn.primary {
+    background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+    color: #FFFFFF;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(46, 34, 41, 0.18);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  .dot.active {
+    width: 24px;
+    background: var(--coral-deep);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .slide-card[data-pos="left"] {
+      transform: translateX(-92%) scale(0.84);
+      opacity: 0.45;
+    }
+    .slide-card[data-pos="right"] {
+      transform: translateX(92%) scale(0.84);
+      opacity: 0.45;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a class="back-link" href="../index.html">← Back</a>
+    <span class="badge-pill">6th Monthsary</span>
+  </div>
+
+  <header class="hero-head">
+    <h1>Put you text here</h1>
+    <p>Swipe, click a side card, or use Next / Prev</p>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="carousel-viewport" id="carousel">
+
+      <!-- Slide 1 -->
+      <article class="slide-card" data-index="0">
+        <div class="card-inner">
+          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
+          <p class="user-text" contenteditable="true">Put you text here</p>
+          <div class="photo-slot">
+            <span class="slot-icon">📸</span>
+            <span class="slot-label" contenteditable="true">Put you text here</span>
+          </div>
+        </div>
+        <div class="heart-badge">🤍</div>
+        <div class="card-footer">
+          <div>
+            <span class="tpl-tag">Slide 01</span>
+            <h3 class="tpl-title" contenteditable="true">Put you text here</h3>
+          </div>
+          <span class="tpl-meta">♡ ✦</span>
+        </div>
+      </article>
+
+      <!-- Slide 2 -->
+      <article class="slide-card" data-index="1">
+        <div class="card-inner">
+          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
+          <p class="user-text" contenteditable="true">Put you text here</p>
+          <div class="photo-slot">
+            <span class="slot-icon">🖼️</span>
+            <span class="slot-label" contenteditable="true">Put you text here</span>
+          </div>
+        </div>
+        <div class="heart-badge">🤍</div>
+        <div class="card-footer">
+          <div>
+            <span class="tpl-tag">Slide 02</span>
+            <h3 class="tpl-title" contenteditable="true">Put you text here</h3>
+          </div>
+          <span class="tpl-meta">♡ ✦</span>
+        </div>
+      </article>
+
+      <!-- Slide 3 -->
+      <article class="slide-card" data-index="2">
+        <div class="card-inner">
+          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
+          <p class="user-text" contenteditable="true">Put you text here</p>
+          <div class="photo-slot">
+            <span class="slot-icon">✨</span>
+            <span class="slot-label" contenteditable="true">Put you text here</span>
+          </div>
+        </div>
+        <div class="heart-badge">🤍</div>
+        <div class="card-footer">
+          <div>
+            <span class="tpl-tag">Slide 03</span>
+            <h3 class="tpl-title" contenteditable="true">Put you text here</h3>
+          </div>
+          <span class="tpl-meta">♡ ✦</span>
+        </div>
+      </article>
+
+      <!-- Slide 4 -->
+      <article class="slide-card" data-index="3">
+        <div class="card-inner">
+          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
+          <p class="user-text" contenteditable="true">Put you text here</p>
+          <div class="photo-slot">
+            <span class="slot-icon">🌷</span>
+            <span class="slot-label" contenteditable="true">Put you text here</span>
+          </div>
+        </div>
+        <div class="heart-badge">🤍</div>
+        <div class="card-footer">
+          <div>
+            <span class="tpl-tag">Slide 04</span>
+            <h3 class="tpl-title" contenteditable="true">Put you text here</h3>
+          </div>
+          <span class="tpl-meta">♡ ✦</span>
+        </div>
+      </article>
+
+      <!-- Slide 5 (Last Slide: Message & TBA) -->
+      <article class="slide-card" data-index="4">
+        <div class="card-inner">
+          <span class="tba-chip">Message &amp; TBA</span>
+          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
+          <div class="message-box">
+            <div class="message-paper">
+              <p class="user-text" contenteditable="true">Put you text here</p>
+              <p class="user-text" contenteditable="true" style="font-weight: 600; color: var(--coral-deep);">TBA — Put you text here</p>
+            </div>
+          </div>
+        </div>
+        <div class="heart-badge">💌</div>
+        <div class="card-footer">
+          <div>
+            <span class="tpl-tag">Final Slide</span>
+            <h3 class="tpl-title">Message &amp; TBA</h3>
+          </div>
+          <span class="tpl-meta">♡ ✦</span>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <div class="controls">
+    <button class="nav-btn" id="prevBtn" type="button">← Prev</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn primary" id="nextBtn" type="button">Next →</button>
+  </div>
+
+  <p class="footer-note">6th Monthsary • Template</p>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('.slide-card'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsWrap = document.getElementById('dots');
+  const viewport = document.getElementById('carousel');
+
+  let current = 0;
+  const total = cards.length;
+
+  // Build dots
+  const dots = cards.map((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'dot';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', `Go to slide ${i + 1}`);
+    btn.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(btn);
+    return btn;
+  });
+
+  function updateCarousel() {
+    cards.forEach((card, i) => {
+      const diff = i - current;
+      let pos = 'hidden';
+      if (diff === 0) pos = 'center';
+      else if (diff === -1) pos = 'left';
+      else if (diff === 1) pos = 'right';
+      else if (diff === -2) pos = 'far-left';
+      else if (diff === 2) pos = 'far-right';
+      card.setAttribute('data-pos', pos);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+    });
+
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    updateCarousel();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Click side cards to focus them
+  cards.forEach((card, i) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.isContentEditable) return;
+      if (i !== current) goTo(i);
+    });
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement && document.activeElement.isContentEditable) return;
+    if (e.key === 'ArrowRight') goTo(current + 1);
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+  });
+
+  // Touch / Mouse swipe support
+  let startX = null;
+  viewport.addEventListener('pointerdown', (e) => {
+    if (e.target.isContentEditable) return;
+    startX = e.clientX;
+  });
+
+  viewport.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 45) {
+      if (dx < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+  });
+
+  viewport.addEventListener('pointercancel', () => {
+    startX = null;
+  });
+
+  updateCarousel();
+</script>
+</body>
+</html>
