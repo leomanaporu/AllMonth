@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF3B0">
+<title>For Bri 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --butter:#FFF3B0;
+    --cream:#FFFBE8;
+    --sun:#FFD84A;
+    --honey:#F2A900;
+    --ink:#4A3300;
+    --berry:#E5485D;
+    --soft:#8A6A1F;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Fredoka','Segoe UI',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.7;
+    font-size:18px;
+    overflow-x:hidden;
+  }
+  .hand{font-family:'Caveat','Segoe Print',cursive;font-weight:700}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    min-height:100svh;
+    display:grid;place-items:center;
+    text-align:center;
+    padding:3rem 1.25rem 7rem;
+    background-color:var(--butter);
+    background-image:radial-gradient(rgba(242,169,0,.22) 2px, transparent 2.5px);
+    background-size:30px 30px;
+    position:relative;overflow:hidden;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:560px}
+
+  .sun{
+    width:clamp(130px,34vw,190px);
+    height:auto;
+    display:block;margin:0 auto 1.2rem;
+    filter:drop-shadow(0 10px 0 rgba(242,169,0,.35));
+  }
+  .sun .rays{
+    transform-box:view-box;
+    transform-origin:50% 50%;
+    animation:spin 50s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .hero h1{
+    font-size:clamp(2.6rem,9vw,4.4rem);
+    line-height:1.05;
+    font-weight:600;
+    letter-spacing:-.01em;
+    text-wrap:balance;
+  }
+  .hero .hand{
+    display:block;
+    font-size:clamp(2rem,7vw,3rem);
+    color:var(--berry);
+    margin-top:.5rem;
+    transform:rotate(-2deg);
+  }
+  .hero p{margin:1rem auto 2rem;color:var(--soft);font-size:1.15rem}
+
+  .btn{
+    display:inline-block;
+    font:inherit;font-weight:600;
+    background:var(--ink);color:var(--butter);
+    border:0;border-radius:999px;
+    padding:.9rem 1.9rem;
+    cursor:pointer;text-decoration:none;
+    box-shadow:0 5px 0 #1f1500;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #1f1500}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #1f1500}
+  .btn:focus-visible{outline:3px solid var(--berry);outline-offset:4px}
+
+  /* one entrance moment, on load only */
+  .hero-inner > *{animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}
+  .hero-inner > :nth-child(1){animation-delay:.05s}
+  .hero-inner > :nth-child(2){animation-delay:.25s}
+  .hero-inner > :nth-child(3){animation-delay:.45s}
+  .hero-inner > :nth-child(4){animation-delay:.65s}
+  .hero-inner > :nth-child(5){animation-delay:.85s}
+  @keyframes pop{
+    from{opacity:0;transform:translateY(18px) scale(.94)}
+    to{opacity:1;transform:none}
+  }
+  .hero .hand{animation-name:popTilt}
+  @keyframes popTilt{
+    from{opacity:0;transform:translateY(18px) scale(.94) rotate(-2deg)}
+    to{opacity:1;transform:rotate(-2deg)}
+  }
+
+  .float{
+    position:absolute;bottom:-3rem;
+    animation:rise linear infinite;
+    opacity:0;z-index:1;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0);opacity:0}
+    10%{opacity:.85}
+    100%{transform:translateY(-115vh) rotate(40deg);opacity:0}
+  }
+
+  /* wave dividers */
+  .wave{position:absolute;left:0;width:100%;height:60px;display:block;z-index:3}
+  .wave path{fill:var(--cream)}
+  .wave.top{top:-1px}
+  .wave.bottom{bottom:-1px;transform:rotate(180deg)}
+  .hero .wave.bottom{height:70px}
+
+  /* ---------- LETTER ---------- */
+  .letter-wrap{padding:3rem 1.25rem 6rem}
+  .letter{
+    max-width:640px;margin:0 auto;
+    background:#fff;
+    border-radius:26px;
+    padding:3rem 2.25rem 3.25rem;
+    border:3px solid var(--ink);
+    box-shadow:0 12px 0 var(--sun), 0 12px 0 3px var(--ink);
+    position:relative;
+    transform:rotate(-.8deg);
+  }
+  .letter::before{ /* washi tape */
+    content:"";
+    position:absolute;top:-18px;left:50%;
+    width:130px;height:36px;
+    transform:translateX(-50%) rotate(-3deg);
+    background:repeating-linear-gradient(45deg,
+      rgba(255,216,74,.92) 0 10px, rgba(255,230,120,.92) 10px 20px);
+    border-radius:4px;
+    box-shadow:0 2px 0 rgba(74,51,0,.15);
+  }
+  .letter::after{ /* inner stationery border */
+    content:"";
+    position:absolute;inset:12px;
+    border:2px dashed rgba(242,169,0,.45);
+    border-radius:16px;
+    pointer-events:none;
+  }
+  .letter h2{
+    font-family:'Caveat','Segoe Print',cursive;
+    font-weight:700;
+    font-size:3.2rem;color:var(--berry);line-height:1;margin-bottom:1.2rem;
+  }
+  .letter p{margin-bottom:1.1rem;position:relative;z-index:1}
+  .letter .sign{
+    font-size:2.1rem;margin:1.8rem 0 0;line-height:1.2;
+    text-align:right;color:var(--ink);
+  }
+
+  /* ---------- PROMISES ---------- */
+  .promises{
+    background:var(--sun);
+    padding:8rem 1.25rem;
+    position:relative;
+  }
+  .promises h2{
+    text-align:center;font-size:2.3rem;font-weight:600;margin-bottom:2.8rem;
+  }
+  .list{
+    max-width:640px;margin:0 auto;
+    display:grid;gap:1.1rem;
+    list-style:none;padding:0;
+  }
+  .list li{
+    background:var(--cream);
+    border-radius:22px;
+    padding:1.1rem 1.4rem 1.1rem 1.1rem;
+    display:flex;gap:1rem;align-items:center;
+    border:3px solid var(--ink);
+    box-shadow:0 6px 0 rgba(74,51,0,.9);
+    transition:transform .2s ease;
+  }
+  .list li:nth-child(odd){margin-right:1.5rem;transform:rotate(-.8deg)}
+  .list li:nth-child(even){margin-left:1.5rem;transform:rotate(.8deg)}
+  .list li:hover{transform:rotate(0) translateY(-3px)}
+  .list .e{
+    flex:none;
+    width:54px;height:54px;border-radius:50%;
+    background:var(--butter);
+    border:2px solid var(--ink);
+    display:grid;place-items:center;
+    font-size:1.6rem;line-height:1;
+  }
+
+  /* ---------- ASK ---------- */
+  .ask{
+    text-align:center;
+    padding:6rem 1.25rem 7rem;
+    background:var(--cream);
+    position:relative;
+  }
+  .ask h2{
+    font-size:clamp(2.4rem,9vw,3.8rem);line-height:1.05;font-weight:600;
+    text-wrap:balance;
+  }
+  .ask .hand{display:block;color:var(--berry);font-size:2.2rem;margin:.6rem 0 2.2rem;transform:rotate(-2deg)}
+  .choices{
+    display:flex;gap:1.2rem;justify-content:center;align-items:center;flex-wrap:wrap;
+    min-height:6rem;
+  }
+  #yes{
+    background:var(--honey);color:var(--ink);
+    font-size:1.2rem;
+    padding:1rem 2.2rem;
+    box-shadow:0 5px 0 var(--ink);
+    animation:pulse 1.8s ease-in-out infinite;
+    transition:transform .2s ease, margin .2s ease;
+  }
+  #yes:hover{background:#ffb81f;box-shadow:0 7px 0 var(--ink)}
+  @keyframes pulse{
+    0%,100%{outline:0 solid rgba(242,169,0,.5)}
+    50%{outline:10px solid rgba(242,169,0,0)}
+  }
+  #no{
+    background:transparent;color:var(--soft);
+    border:2px solid var(--soft);box-shadow:none;
+  }
+  #no:hover{background:rgba(138,106,31,.08);box-shadow:none}
+
+  .answer{
+    display:none;
+    max-width:520px;margin:0 auto;
+    background:var(--sun);
+    border:3px solid var(--ink);
+    border-radius:28px;
+    padding:2.2rem 1.6rem;
+    box-shadow:0 10px 0 var(--ink);
+  }
+  .answer .big{font-size:3rem;line-height:1;margin-bottom:.6rem}
+  .answer h3{font-size:2.3rem;color:var(--ink);line-height:1.1;margin-bottom:.6rem}
+  .answer .hand{display:block;margin:0 0 .6rem;font-size:2.1rem;color:var(--berry);transform:none}
+  body.said-yes .choices,
+  body.said-yes .ask > .hand,
+  body.said-yes .ask > h2{display:none}
+  body.said-yes .answer{display:block}
+
+  footer{
+    text-align:center;color:var(--soft);
+    padding:0 1rem 3rem;font-size:.95rem;
+    background:var(--cream);
+  }
+
+  canvas#confetti{
+    position:fixed;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:50;
+  }
+
+  @media (max-width:520px){
+    body{font-size:17px}
+    .letter{padding:2.6rem 1.4rem 2.6rem;transform:none}
+    .letter h2{font-size:2.8rem}
+    .list li:nth-child(odd),.list li:nth-child(even){margin:0}
+    .promises{padding:7rem 1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .float{display:none}
+    .sun .rays,#yes,.hero-inner > *{animation:none}
+    .hero-inner > *{opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <svg class="sun" viewBox="0 0 200 200" role="img" aria-label="A smiling sun">
+      <g class="rays" fill="#F2A900">
+        <rect x="94" y="4"  width="12" height="30" rx="6"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(30 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(60 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(90 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(120 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(150 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(180 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(210 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(240 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(270 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(300 100 100)"/>
+        <rect x="94" y="4"  width="12" height="30" rx="6" transform="rotate(330 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="58" fill="#FFD84A" stroke="#4A3300" stroke-width="6"/>
+      <ellipse cx="80" cy="94" rx="6" ry="8" fill="#4A3300"/>
+      <ellipse cx="120" cy="94" rx="6" ry="8" fill="#4A3300"/>
+      <circle cx="68" cy="114" r="9" fill="#E5485D" opacity=".45"/>
+      <circle cx="132" cy="114" r="9" fill="#E5485D" opacity=".45"/>
+      <path d="M84 116 Q100 134 116 116" fill="none" stroke="#4A3300" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <h1>Hello po, baby ko</h1>
+    <span class="hand">I'm so sorry.</span>
+    <p>Sana magustuhan mo</p>
+    <a class="btn" href="#letter">Read it, please</a>
+  </div>
+
+  <svg class="wave bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 V30 Q90 70 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V0 Z"/>
+  </svg>
+</header>
+
+<main>
+  <section class="letter-wrap" id="letter">
+    <article class="letter">
+      <h2>Hi baby,</h2>
+
+      <p>Good morning, good afternoon, or good evening, kung ano mang oras mo po mababasa to.</p>
+
+      <p>I'm sorry for what I did. I hurt you, and you didn't deserve that. There's no excuse, and di ko na po ijujustify yung pagkakamali ko.</p>
+
+      <p>I'm sorry po if may nasabi akong di maganda and naging uncomfy ka po habang magkacall po tayo, di ko naman po intention yon :(</p>
+
+      <p>I've thought about what happened a lot. I understand now baby</p>
+
+      <p>You don't have to answer right away baby.</p>
+
+      <p>I love you po baby ko sobra sobra, and sobrang miss na miss na po kita. Gusto kitang yakapin, ikiss, icuddle, sakalin ng yakap, pakasalan, everything baby.</p>
+
+      <p>I'm sorry po ulit, and sana po makaasama kita mag church and pumunta here sa bahay. I love you.</p>
+
+      <p class="hand sign">Yours, always,<br>— Leo 💛</p>
+    </article>
+  </section>
+
+  <section class="promises">
+    <svg class="wave top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 V30 Q90 70 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V0 Z"/>
+    </svg>
+
+    <h2>What I promise 💛</h2>
+    <ul class="list">
+      <li><span class="e">🤝</span><span>I promise to be honest with you, even when the truth is hard to say.</span></li>
+      <li><span class="e">💛</span><span>I promise to love you more, a little more every single day.</span></li>
+      <li><span class="e">🥹</span><span>I promise to care more about your feelings, and to really listen when something hurts you.</span></li>
+      <li><span class="e">🌹</span><span>I promise to make you feel loved, in the big ways and in the small ones.</span></li>
+      <li><span class="e">🔓</span><span>I promise to never hide anything from you.</span></li>
+    </ul>
+
+    <svg class="wave bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 V30 Q90 70 180 30 T360 30 T540 30 T720 30 T900 30 T1080 30 T1260 30 T1440 30 V0 Z"/>
+    </svg>
+  </section>
+
+  <section class="ask">
+    <h2>Sorry na po please</h2>
+    <span class="hand">please baby ko?</span>
+
+    <div class="choices">
+      <button class="btn" id="yes" type="button">Yes 💛</button>
+      <button class="btn" id="no" type="button">Not yet</button>
+    </div>
+
+    <div class="answer" role="status" aria-live="polite">
+      <div class="big" aria-hidden="true">🌻</div>
+      <h3>You just made my whole day. 🥹</h3>
+      <p class="hand">Thank you, Bri. I love you.</p>
+      <p>I'll make it up to you. Fries are on me. 🍟🍓</p>
+    </div>
+  </section>
+</main>
+
+<footer>Made with love, for Bri 🌻</footer>
+
+<canvas id="confetti"></canvas>
+
+<script>
+  /* a few floating bits in the hero */
+  (function(){
+    var hero = document.querySelector('.hero');
+    var bits = ['🌻','💛','🍓','🌼','✨','🌹'];
+    for (var i = 0; i < 10; i++){
+      var s = document.createElement('span');
+      s.className = 'float';
+      s.setAttribute('aria-hidden','true');
+      s.textContent = bits[i % bits.length];
+      s.style.left = (Math.random()*94 + 2) + '%';
+      s.style.animationDuration = (10 + Math.random()*9) + 's';
+      s.style.animationDelay = (-Math.random()*14) + 's';
+      s.style.fontSize = (1.3 + Math.random()*1.3) + 'rem';
+      hero.appendChild(s);
+    }
+  })();
+
+  /* the "Not yet" button: gentle, accessible, no chasing */
+  var yes = document.getElementById('yes');
+  var no  = document.getElementById('no');
+  var lines = ['Not yet', 'Are you sure? 🥺', 'I really am sorry...', 'Please? 🍓', 'Just one chance? 💛'];
+  var n = 0, scale = 1;
+  no.addEventListener('click', function(){
+    n++;
+    scale = Math.min(scale + 0.15, 2);
+    yes.style.transform = 'scale(' + scale + ')';
+    yes.style.margin = Math.min(n * 4, 20) + 'px ' + Math.min(n * 10, 50) + 'px';
+    no.textContent = lines[Math.min(n, lines.length - 1)];
+  });
+
+  /* confetti on yes */
+  var canvas = document.getElementById('confetti');
+  var ctx = canvas.getContext('2d');
+  function size(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  size(); addEventListener('resize', size);
+
+  yes.addEventListener('click', function(){
+    document.body.classList.add('said-yes');
+    document.querySelector('.answer').scrollIntoView({block:'center'});
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var emojis = ['💛','🍓','🌻','🌹','🌼','✨'];
+    var parts = [];
+    for (var i = 0; i < 90; i++){
+      parts.push({
+        x: Math.random()*canvas.width,
+        y: -20 - Math.random()*canvas.height*0.6,
+        vy: 2 + Math.random()*3,
+        vx: -1 + Math.random()*2,
+        r: Math.random()*6.28,
+        vr: -.08 + Math.random()*.16,
+        s: 18 + Math.random()*20,
+        e: emojis[Math.floor(Math.random()*emojis.length)]
+      });
+    }
+    (function tick(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      var alive = false;
+      parts.forEach(function(p){
+        p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        if (p.y < canvas.height + 40) alive = true;
+        ctx.save();
+        ctx.translate(p.x,p.y); ctx.rotate(p.r);
+        ctx.font = p.s + 'px serif';
+        ctx.fillText(p.e, 0, 0);
+        ctx.restore();
+      });
+      if (alive) requestAnimationFrame(tick);
+      else ctx.clearRect(0,0,canvas.width,canvas.height);
+    })();
+  });
+</script>
+
+<a href="../index.html" id="hubBack" style="position:fixed;top:14px;left:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#4B3245;border:1px solid rgba(75,50,69,.18);font:600 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.14);backdrop-filter:blur(8px)">← All monthsaries</a>
+</body>
+</html>
