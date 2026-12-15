@@ -14,7 +14,34 @@
     --coral-deep: #F05262;
     --card-white: #FFFFFF;
     --soft-pink: #FFE9EC;
+    --paper-bg: #FFF9FA;
+    --slot-bg: linear-gradient(135deg, #FFF1F3 0%, #F8E8EB 100%);
+    --pill-bg: rgba(255, 255, 255, 0.85);
+    --pill-border: rgba(46, 34, 41, 0.1);
     --shadow: 0 18px 40px rgba(46, 34, 41, 0.14);
+    --orb-1: rgba(255, 138, 152, 0.34);
+    --orb-2: rgba(255, 206, 178, 0.38);
+    --orb-3: rgba(235, 182, 215, 0.3);
+    --dot-grid: rgba(46, 34, 41, 0.055);
+  }
+
+  [data-theme="dark"] {
+    --bg: #181116;
+    --ink: #F7EDF2;
+    --muted: #C2AAB6;
+    --coral: #FF6B78;
+    --coral-deep: #E8485A;
+    --card-white: #241B21;
+    --soft-pink: rgba(255, 107, 120, 0.18);
+    --paper-bg: #2B2027;
+    --slot-bg: linear-gradient(135deg, #2D2129 0%, #241920 100%);
+    --pill-bg: rgba(36, 27, 33, 0.85);
+    --pill-border: rgba(255, 255, 255, 0.12);
+    --shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    --orb-1: rgba(255, 92, 118, 0.22);
+    --orb-2: rgba(168, 92, 158, 0.2);
+    --orb-3: rgba(255, 148, 120, 0.16);
+    --dot-grid: rgba(255, 255, 255, 0.05);
   }
 
   * {
@@ -33,11 +60,74 @@
   }
 
   body {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     justify-content: space-between;
     padding: 20px 16px 26px;
+    transition: background 0.35s ease, color 0.35s ease;
+  }
+
+  /* Creative Layered Background - RGB Aurora Borealis */
+  .bg-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background-image: radial-gradient(var(--dot-grid) 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+  }
+
+  .aurora-ribbon {
+    position: absolute;
+    inset: -35%;
+    filter: blur(72px);
+    opacity: 0.65;
+    mix-blend-mode: normal;
+    animation: auroraDrift 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  [data-theme="dark"] .aurora-ribbon {
+    opacity: 0.78;
+  }
+
+  /* 40% Yellow + 60% Blue, Green, Violet, Cyan appearing together */
+  .aurora-ribbon.one {
+    background:
+      radial-gradient(ellipse 65% 45% at 22% 30%, rgba(255, 224, 66, 0.55), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 75% 28%, rgba(255, 212, 59, 0.48), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 50% 62%, rgba(0, 229, 255, 0.45), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 20% 78%, rgba(34, 211, 153, 0.42), transparent 65%);
+  }
+
+  .aurora-ribbon.two {
+    background:
+      radial-gradient(ellipse 60% 42% at 58% 36%, rgba(250, 204, 21, 0.45), transparent 65%),
+      radial-gradient(ellipse 58% 42% at 80% 72%, rgba(59, 130, 246, 0.48), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 35% 50%, rgba(139, 92, 246, 0.46), transparent 65%),
+      radial-gradient(ellipse 50% 38% at 15% 45%, rgba(16, 185, 129, 0.38), transparent 65%);
+    animation-duration: 20s;
+    animation-direction: alternate-reverse;
+  }
+
+  @keyframes auroraDrift {
+    0% {
+      transform: translate3d(-5%, -4%, 0) rotate(-5deg) scale(1);
+    }
+    50% {
+      transform: translate3d(5%, 3%, 0) rotate(4deg) scale(1.07);
+    }
+    100% {
+      transform: translate3d(-3%, 5%, 0) rotate(-2deg) scale(1.03);
+    }
+  }
+
+  .topbar, .hero-head, .stage-wrap, .controls, .footer-note {
+    position: relative;
+    z-index: 1;
   }
 
   /* Top Bar */
@@ -58,9 +148,35 @@
     font-size: 14px;
     padding: 8px 14px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(46, 34, 41, 0.1);
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
     transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .theme-toggle {
+    border: 1px solid var(--pill-border);
+    background: var(--pill-bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s ease, background 0.25s ease;
+  }
+
+  .theme-toggle:hover {
+    transform: translateY(-1px);
   }
 
   .back-link:hover {
@@ -234,7 +350,7 @@
   .photo-slot {
     flex: 1;
     border-radius: 14px;
-    background: linear-gradient(135deg, #FFF1F3 0%, #F8E8EB 100%);
+    background: var(--slot-bg);
     border: 1.5px dashed rgba(240, 82, 98, 0.35);
     display: flex;
     flex-direction: column;
@@ -244,6 +360,23 @@
     padding: 16px;
     color: var(--coral-deep);
     gap: 6px;
+    overflow: hidden;
+  }
+
+  .photo-slot.has-img {
+    padding: 0;
+    border: none;
+    min-height: 210px;
+    position: relative;
+  }
+
+  .photo-slot img,
+  .photo-slot video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
   }
 
   .photo-slot .slot-icon {
@@ -266,7 +399,7 @@
 
   .message-paper {
     flex: 1;
-    background: #FFF9FA;
+    background: var(--paper-bg);
     border: 1px solid rgba(240, 82, 98, 0.2);
     border-radius: 14px;
     padding: 14px;
@@ -348,8 +481,8 @@
   }
 
   .nav-btn {
-    border: none;
-    background: #FFFFFF;
+    border: 1px solid var(--pill-border);
+    background: var(--pill-bg);
     color: var(--ink);
     font-family: inherit;
     font-weight: 700;
@@ -423,14 +556,25 @@
 </head>
 <body>
 
+  <div class="bg-scene" aria-hidden="true">
+    <div class="aurora-ribbon one"></div>
+    <div class="aurora-ribbon two"></div>
+  </div>
+
   <div class="topbar">
     <a class="back-link" href="../index.html">← Back</a>
-    <span class="badge-pill">6th Monthsary</span>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light or dark mode">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <span class="badge-pill">6th Monthsary</span>
+    </div>
   </div>
 
   <header class="hero-head">
-    <h1>Put you text here</h1>
-    <p>Swipe, click a side card, or use Next / Prev</p>
+    <h1>Happy 6th Monthsary!</h1>
+    <p>Di ko na alam ano ilalagay na pics at wala naman tayong matinong picture DSHAHAHAH</p>
   </header>
 
   <main class="stage-wrap">
@@ -439,18 +583,18 @@
       <!-- Slide 1 -->
       <article class="slide-card" data-index="0">
         <div class="card-inner">
-          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
-          <p class="user-text" contenteditable="true">Put you text here</p>
-          <div class="photo-slot">
-            <span class="slot-icon">📸</span>
-            <span class="slot-label" contenteditable="true">Put you text here</span>
+          <h2 class="card-kicker" contenteditable="true">Kyoti
+          </h2>
+          <p class="user-text" contenteditable="true">CUTE EH OH</p>
+          <div class="photo-slot has-img">
+            <video src="a4f7a84d-73bb-4c39-b1ed-6c36a2202e20.mp4" autoplay loop muted playsinline controls preload="auto"></video>
           </div>
         </div>
         <div class="heart-badge">🤍</div>
         <div class="card-footer">
           <div>
             <span class="tpl-tag">Slide 01</span>
-            <h3 class="tpl-title" contenteditable="true">Put you text here</h3>
+            <h3 class="tpl-title" contenteditable="true">Happy 6th Monthsary!</h3>
           </div>
           <span class="tpl-meta">♡ ✦</span>
         </div>
@@ -459,18 +603,17 @@
       <!-- Slide 2 -->
       <article class="slide-card" data-index="1">
         <div class="card-inner">
-          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
-          <p class="user-text" contenteditable="true">Put you text here</p>
-          <div class="photo-slot">
-            <span class="slot-icon">🖼️</span>
-            <span class="slot-label" contenteditable="true">Put you text here</span>
+          <h2 class="card-kicker" contenteditable="true">PARANG TENGE</h2>
+          <p class="user-text" contenteditable="true">ASDHAHSJDS</p>
+          <div class="photo-slot has-img">
+            <img src="photo_1.jpg" alt="Parang Tenge">
           </div>
         </div>
         <div class="heart-badge">🤍</div>
         <div class="card-footer">
           <div>
             <span class="tpl-tag">Slide 02</span>
-            <h3 class="tpl-title" contenteditable="true">Put you text here</h3>
+            <h3 class="tpl-title" contenteditable="true">Happy 6th Monthsary!</h3>
           </div>
           <span class="tpl-meta">♡ ✦</span>
         </div>
@@ -479,18 +622,17 @@
       <!-- Slide 3 -->
       <article class="slide-card" data-index="2">
         <div class="card-inner">
-          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
-          <p class="user-text" contenteditable="true">Put you text here</p>
-          <div class="photo-slot">
-            <span class="slot-icon">✨</span>
-            <span class="slot-label" contenteditable="true">Put you text here</span>
+          <h2 class="card-kicker" contenteditable="true">SWEET EH PARANG DI NAG AAWAY</h2>
+          <p class="user-text" contenteditable="true">HATDOG</p>
+          <div class="photo-slot has-img">
+            <img src="photo_3.jpg" alt="Sweet eh">
           </div>
         </div>
         <div class="heart-badge">🤍</div>
         <div class="card-footer">
           <div>
             <span class="tpl-tag">Slide 03</span>
-            <h3 class="tpl-title" contenteditable="true">Put you text here</h3>
+            <h3 class="tpl-title" contenteditable="true">Happy 6th Monthsary!</h3>
           </div>
           <span class="tpl-meta">♡ ✦</span>
         </div>
@@ -499,18 +641,17 @@
       <!-- Slide 4 -->
       <article class="slide-card" data-index="3">
         <div class="card-inner">
-          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
-          <p class="user-text" contenteditable="true">Put you text here</p>
-          <div class="photo-slot">
-            <span class="slot-icon">🌷</span>
-            <span class="slot-label" contenteditable="true">Put you text here</span>
+          <h2 class="card-kicker" contenteditable="true">GAGO LANG E</h2>
+          <p class="user-text" contenteditable="true">AMP</p>
+          <div class="photo-slot has-img">
+            <img src="photo_4.jpg" alt="Gago lang e">
           </div>
         </div>
         <div class="heart-badge">🤍</div>
         <div class="card-footer">
           <div>
             <span class="tpl-tag">Slide 04</span>
-            <h3 class="tpl-title" contenteditable="true">Put you text here</h3>
+            <h3 class="tpl-title" contenteditable="true">Happy 6th Monthsary!</h3>
           </div>
           <span class="tpl-meta">♡ ✦</span>
         </div>
@@ -519,12 +660,12 @@
       <!-- Slide 5 (Last Slide: Message & TBA) -->
       <article class="slide-card" data-index="4">
         <div class="card-inner">
-          <span class="tba-chip">Message &amp; TBA</span>
-          <h2 class="card-kicker" contenteditable="true">Put you text here</h2>
+          <span class="tba-chip"></span>
+          <h2 class="card-kicker" contenteditable="true">ETO NA ETO NA!! HAPPY MONTHSARRY</h2>
           <div class="message-box">
             <div class="message-paper">
               <p class="user-text" contenteditable="true">Put you text here</p>
-              <p class="user-text" contenteditable="true" style="font-weight: 600; color: var(--coral-deep);">TBA — Put you text here</p>
+              <p class="user-text" contenteditable="true" style="font-weight: 600; color: var(--coral-deep);"> — Put you text here</p>
             </div>
           </div>
         </div>
@@ -532,7 +673,7 @@
         <div class="card-footer">
           <div>
             <span class="tpl-tag">Final Slide</span>
-            <h3 class="tpl-title">Message &amp; TBA</h3>
+            <h3 class="tpl-title" contenteditable="true">Happy 6th Monthsary!</h3>
           </div>
           <span class="tpl-meta">♡ ✦</span>
         </div>
@@ -592,7 +733,28 @@
 
   function goTo(index) {
     current = Math.max(0, Math.min(total - 1, index));
-    updateCarousel();
+    // Theme toggle (Light / Dark)
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const isDark = theme === 'dark';
+    themeIcon.textContent = isDark ? '☀️' : '🌙';
+    themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    localStorage.setItem('monthsary-theme', theme);
+  }
+
+  const savedTheme = localStorage.getItem('monthsary-theme') || 'light';
+  applyTheme(savedTheme);
+
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  updateCarousel();
   }
 
   prevBtn.addEventListener('click', () => goTo(current - 1));
@@ -616,7 +778,7 @@
   // Touch / Mouse swipe support
   let startX = null;
   viewport.addEventListener('pointerdown', (e) => {
-    if (e.target.isContentEditable) return;
+    if (e.target.isContentEditable || e.target.tagName === 'VIDEO') return;
     startX = e.clientX;
   });
 
@@ -632,6 +794,27 @@
 
   viewport.addEventListener('pointercancel', () => {
     startX = null;
+  });
+
+  // Theme toggle (Light / Dark)
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const isDark = theme === 'dark';
+    themeIcon.textContent = isDark ? '☀️' : '🌙';
+    themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    localStorage.setItem('monthsary-theme', theme);
+  }
+
+  const savedTheme = localStorage.getItem('monthsary-theme') || 'light';
+  applyTheme(savedTheme);
+
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
   });
 
   updateCarousel();
